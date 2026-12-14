@@ -30,7 +30,7 @@ st.set_page_config(page_title="政策直通车", layout="wide", initial_sidebar_
 def show_update_announcement():
     st.markdown("""
     **最新进度说明：**
-    * 📅 **截止日期**：数据已实时同步至 **2026.11.26**。
+    * 📅 **截止日期**：数据已实时同步至 **2026.12.11**。
     * ✅ **覆盖范围**：1-8批集采接续文件，所有已发文省份的执行政策均已更新入库。红黄标各省政策实时更新中。
     """)
 
@@ -1180,7 +1180,9 @@ elif st.session_state.step == 'L2':
                 "西藏": "西藏医疗保障局关于做好挂网药品价格风险预警标识管理工作的通知",
                 "吉林": "吉林医疗保障局关于做好挂网药品价格风险预警标识管理工作的通知",
                 "海南": "海南医疗保障局关于做好挂网药品价格风险预警标识管理工作的通知",
-                "广东": "广东医疗保障局关于做好挂网药品价格风险预警标识管理工作的通知"
+                "广东": "广东医疗保障局关于做好挂网药品价格风险预警标识管理工作的通知",
+                "贵州": "贵州医疗保障局关于做好挂网药品价格风险预警标识管理工作的通知",
+                "四川": "四川医疗保障局关于做好挂网药品价格风险预警标识管理工作的通知"
             }
             selected_prov = st.selectbox("请选择省份", list(red_yellow_map.keys()))
             if selected_prov:
@@ -1816,6 +1818,72 @@ elif st.session_state.step == 'L2':
                 elif selected_prov == "广东":
                     st.markdown(
                         '### 广东省 - 红黄标政策要点 '
+                        '<span style="font-size:12px; color:#888; font-weight:normal;">'
+                        '（信息来源于公众号整理）</span>',
+                        unsafe_allow_html=True
+                    )
+                    metrics_html = '''
+                    <div class="metric-grid">
+                        <div class="metric-card" style="border-left-color: #28a745; background-color: #e6fffa;">
+                            <div style="font-size:11px; color:#666;">是否明确比例</div>
+                            <div style="font-size:15px; font-weight:700; color:#28a745;">是</div>
+                        </div>
+                        <div class="metric-card" style="border-left-color: #28a745; background-color: #e6fffa;">
+                            <div style="font-size:11px; color:#666;">是否明确计算公式分母为按药品总金额</div>
+                            <div style="font-size:15px; font-weight:700; color:#28a745;">是</div>
+                        </div>
+                        <div class="metric-card" style="border-left-color: #f0ad4e; background-color: #fff9e6;">
+                            <div style="font-size:11px; color:#666;">是否排除重点监护药品</div>
+                            <div style="font-size:15px; font-weight:700; color:#f0ad4e;">否</div>
+                        </div>
+                        <div class="metric-card" style="border-left-color: #28a745; background-color: #e6fffa;">
+                            <div style="font-size:11px; color:#666;">是否明确一刀切管理</div>
+                            <div style="font-size:15px; font-weight:700; color:#28a745;">是</div>
+                        </div>
+                        <div class="metric-card" style="border-left-color: #28a745; background-color: #e6fffa;">
+                            <div style="font-size:11px; color:#666;">是否提及常态化检测</div>
+                            <div style="font-size:15px; font-weight:700; color:#28a745;">是</div>
+                        </div>
+                    </div>
+                    '''
+                    st.markdown(metrics_html, unsafe_allow_html=True)
+                    
+                elif selected_prov == "贵州":
+                    st.markdown(
+                        '### 贵州省 - 红黄标政策要点 '
+                        '<span style="font-size:12px; color:#888; font-weight:normal;">'
+                        '（信息来源于公众号整理）</span>',
+                        unsafe_allow_html=True
+                    )
+                    metrics_html = '''
+                    <div class="metric-grid">
+                        <div class="metric-card" style="border-left-color: #28a745; background-color: #e6fffa;">
+                            <div style="font-size:11px; color:#666;">是否明确比例</div>
+                            <div style="font-size:15px; font-weight:700; color:#28a745;">是</div>
+                        </div>
+                        <div class="metric-card" style="border-left-color: #28a745; background-color: #e6fffa;">
+                            <div style="font-size:11px; color:#666;">是否明确计算公式分母为按药品总金额</div>
+                            <div style="font-size:15px; font-weight:700; color:#28a745;">是</div>
+                        </div>
+                        <div class="metric-card" style="border-left-color: #f0ad4e; background-color: #fff9e6;">
+                            <div style="font-size:11px; color:#666;">是否排除重点监护药品</div>
+                            <div style="font-size:15px; font-weight:700; color:#f0ad4e;">否</div>
+                        </div>
+                        <div class="metric-card" style="border-left-color: #28a745; background-color: #e6fffa;">
+                            <div style="font-size:11px; color:#666;">是否明确一刀切管理</div>
+                            <div style="font-size:15px; font-weight:700; color:#28a745;">是</div>
+                        </div>
+                        <div class="metric-card" style="border-left-color: #28a745; background-color: #e6fffa;">
+                            <div style="font-size:11px; color:#666;">是否提及常态化检测</div>
+                            <div style="font-size:15px; font-weight:700; color:#28a745;">是</div>
+                        </div>
+                    </div>
+                    '''
+                    st.markdown(metrics_html, unsafe_allow_html=True)
+    
+                elif selected_prov == "四川":
+                    st.markdown(
+                        '### 四川省 - 红黄标政策要点 '
                         '<span style="font-size:12px; color:#888; font-weight:normal;">'
                         '（信息来源于公众号整理）</span>',
                         unsafe_allow_html=True
